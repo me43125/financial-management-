@@ -221,18 +221,22 @@ export default function UniverseChapter() {
         />
       <div className="fixed inset-0 z-10 bg-[radial-gradient(circle_at_center,_transparent_0%_,rgba(16,11,32,0.92)_100%)] pointer-events-none" />
 
-      <div className="relative z-20 h-screen w-full flex flex-col items-center justify-center p-4">
-        <div className="absolute top-4 left-4 z-30 flex items-center gap-2">
-          <h2 className="text-xl font-semibold text-text-primary tracking-tight">Our Universe</h2>
-        </div>
+        <div className="relative z-20 h-screen w-full flex flex-col items-center justify-center p-4">
+          <div className="absolute top-4 left-4 z-30 flex items-center gap-2">
+            <h2 className="text-xl font-semibold text-text-primary tracking-tight">Our Universe</h2>
+          </div>
 
-        <h1 className="text-2xl font-bold text-text-primary mb-2 text-center z-30">Stars that hold messages for you</h1>
-        <p className="text-[11px] text-lavender-300 text-center max-w-xs mx-auto mb-6 z-30">
-          Tap a glowing star to read its message — stars form constellations across your universe.
-        </p>
+          <div className="text-center z-30 max-w-lg mx-auto">
+            <h1 className="text-3xl font-bold text-text-primary mb-3 tracking-tight leading-tight">
+              Stars that hold messages for you
+            </h1>
+            <p className="text-[13px] text-lavender-300 leading-relaxed">
+              Tap a glowing star to read its message — stars form constellations across your universe.
+            </p>
+          </div>
 
-        {/* Star map */}
-        <div className="relative w-full max-w-[820px] h-[700px] md:h-[850px] z-30" style={{ touchAction: "none" }}>
+          {/* Star map */}
+          <div className="relative w-full max-w-[820px] h-[700px] md:h-[850px] z-30 mx-auto" style={{ touchAction: "none" }}>
           {Object.entries(STAR_POSITIONS).map(([id, pos]) => {
             const star = STAR_MESSAGES.find((s) => s.id === id);
             if (!star) return null;
@@ -282,7 +286,7 @@ export default function UniverseChapter() {
                 <motion.div
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="absolute -top-10 left-1/2 -translate-x-1/2 mb-2 px-2 py-1 rounded text-[10px] font-medium whitespace-nowrap shadow-lg z-20 backdrop-blur-sm"
+                  className="absolute -top-10 left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1 rounded text-[10px] font-medium whitespace-nowrap shadow-lg z-20 backdrop-blur-md border border-white/20"
                   style={{
                     background: discovered ? "#E8CF91" : "#FFFFFF",
                     color: discovered ? "#100B20" : "#100B20",

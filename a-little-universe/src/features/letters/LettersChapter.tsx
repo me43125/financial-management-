@@ -4,9 +4,6 @@ import { MailOpen, ArrowLeft, Heart, Lock, Sparkles } from "lucide-react";
 import { useProgressStore } from "../../store/progressStore";
 import { LETTERS } from "../../data/letters";
 
-interface LettersChapterProps {
-  onComplete?: () => void;
-}
 
 interface LetterEnvelopeProps {
   letter: typeof LETTERS[number];
@@ -41,8 +38,8 @@ function LetterEnvelope({ letter, onOpen, locked }: LetterEnvelopeProps) {
   );
 }
 
-export default function LettersChapter({ onComplete }: LettersChapterProps) {
-  const { completeChapter, discoverStar, collectReward } = useProgressStore();
+export default function LettersChapter() {
+  const { discoverStar, collectReward } = useProgressStore();
   const [openLetterId, setOpenLetterId] = useState<string | null>(null);
   const [newlyUnlocked, setNewlyUnlocked] = useState<string[]>([]);
 
@@ -77,10 +74,6 @@ export default function LettersChapter({ onComplete }: LettersChapterProps) {
   };
 
   const handleBack = () => setOpenLetterId(null);
-  const handleComplete = () => {
-    completeChapter("letters");
-    onComplete?.();
-  };
 
   const available = LETTERS.filter((l) => l.unlocked);
   const hidden = LETTERS.filter((l) => !l.unlocked);
@@ -156,13 +149,6 @@ export default function LettersChapter({ onComplete }: LettersChapterProps) {
           </div>
         </div>
       )}
-
-      <button
-        onClick={handleComplete}
-        className="px-6 py-3 bg-text-primary text-galaxy-950 rounded-xl font-semibold shadow-lg w-fit mt-4"
-      >
-        Mark chapter complete &rarr;
-      </button>
     </div>
   );
 }

@@ -9,7 +9,7 @@ export default function TerminalPage() {
 
   useEffect(() => {
     if (screen === "galaxy") {
-      navigate("/galaxy");
+      navigate("/fireworks");
     }
   }, [screen, navigate]);
 

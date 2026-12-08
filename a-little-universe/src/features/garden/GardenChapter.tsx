@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Plus, Sparkles, Heart, Trash2, Edit, Save, X } from "lucide-react";
 import { useGardenStore } from "../../store/gardenStore";
@@ -7,9 +7,6 @@ import { useProgressStore } from "../../store/progressStore";
 
 const SEED_STAGES = ["🌱", "🌿", "🌳", "🌳🌸", "🌳🌷🌸"];
 
-interface GardenChapterProps {
-  onComplete?: () => void;
-}
 
 interface TreeMessageItemProps {
   message: string;
@@ -81,7 +78,7 @@ function TreeMessageItem({ message, index, onEdit, onDelete, onSave, onCancel, e
   );
 }
 
-export default function GardenChapter({ onComplete }: GardenChapterProps) {
+export default function GardenChapter() {
   const {
     unlockedItems,
     decorations,
@@ -94,10 +91,11 @@ export default function GardenChapter({ onComplete }: GardenChapterProps) {
     deleteTreeMessage,
     growSeed,
   } = useGardenStore();
-  const { completeChapter, collectedRewards, discoverStar, collectReward } = useProgressStore();
+  const { collectedRewards, discoverStar, collectReward } = useProgressStore();
   const [newMessage, setNewMessage] = useState("");
   const [showReward, setShowReward] = useState(false);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
+  const gardenContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (collectedRewards.includes("puzzle-flower") && !unlockedItems.includes("flower")) {
@@ -107,14 +105,30 @@ export default function GardenChapter({ onComplete }: GardenChapterProps) {
     }
   }, [collectedRewards, unlockedItems, addUnlockedItem, growSeed]);
 
-  const handleComplete = () => {
-    completeChapter("garden");
-    onComplete?.();
-  };
-
   const handleSaveMessage = (index: number, text: string) => {
     editTreeMessage(index, text);
     setEditingIndex(null);
+  };
+
+  const handleGardenTap = (e: React.MouseEvent | React.TouchEvent) => {
+    const container = gardenContainerRef.current;
+    if (!container) return;
+    const rect = container.getBoundingClientRect();
+    const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
+    const clientY = "touches" in e ? e.touches[0].clientY : e.clientY;
+    const x = ((clientX - rect.left) / rect.width) * 100;
+    const y = ((clientY - rect.top) / rect.height) * 100;
+
+    // Tree center is at 50%, 42% — exclude a radius around it
+    const treeX = 50;
+    const treeY = 42;
+    const dist = Math.sqrt(Math.pow(x - treeX, 2) + Math.pow(y - treeY, 2));
+    if (dist < 12) return;
+
+    const types: GardenDecoration["type"][] = ["flower", "butterfly", "tree-decoration"];
+    const type = types[Math.floor(Math.random() * types.length)];
+    addDecoration({ id: `dec-${Date.now()}`, type, x, y, unlockedAt: Date.now() });
+    collectReward("garden-reward");
   };
 
   return (
@@ -136,9 +150,18 @@ export default function GardenChapter({ onComplete }: GardenChapterProps) {
         </motion.div>
       )}
 
-      <div className="bg-gradient-to-b from-lavender-100/30 via-white/10 to-rose-300/20 rounded-2xl border border-white/20 p-6 min-h-[500px] flex flex-col items-center justify-center relative overflow-hidden">
+      <div
+        ref={gardenContainerRef}
+        onClick={handleGardenTap}
+        onTouchStart={handleGardenTap}
+        className="bg-gradient-to-b from-lavender-100/30 via-white/10 to-rose-300/20 rounded-2xl border border-white/20 p-6 min-h-[500px] flex flex-col items-center justify-center relative overflow-hidden cursor-pointer"
+      >
         <div className="z-10 flex flex-col items-center gap-4 py-8">
-          <div className="relative">
+          <div
+            className="relative"
+            onClick={(e) => e.stopPropagation()}
+            onTouchStart={(e) => e.stopPropagation()}
+          >
             <div className={`w-24 h-24 rounded-full bg-yellow-300/20 border border-yellow-400 flex items-center justify-center shadow-[0_0_30px_rgba(232,207,145,0.5)] animate-pulse`}
               style={{ animationDuration: "3s" }}
             >
@@ -157,10 +180,12 @@ export default function GardenChapter({ onComplete }: GardenChapterProps) {
         {decorations.map((d) => (
           <motion.div
             key={d.id}
+            onClick={(e) => e.stopPropagation()}
+            onTouchStart={(e) => e.stopPropagation()}
             animate={{ y: [0, -4, 0] }}
             transition={{ duration: 3, repeat: Infinity }}
             className="absolute"
-            style={{ left: d.x, top: d.y }}
+            style={{ left: `${d.x}%`, top: `${d.y}%` }}
           >
             {d.type === "flower" && <span className="drop-shadow-lg">🌸</span>}
             {d.type === "butterfly" && <span className="drop-shadow-lg">🦋</span>}
@@ -171,7 +196,8 @@ export default function GardenChapter({ onComplete }: GardenChapterProps) {
 
       <div className="grid gap-3">
         <button
-          onClick={() => {
+          onClick={(e) => {
+            e.stopPropagation();
             growSeed();
             discoverStar("garden-visited");
             collectReward("garden");
@@ -179,19 +205,6 @@ export default function GardenChapter({ onComplete }: GardenChapterProps) {
           className="px-4 py-3 bg-white/10 border border-white/10 rounded-xl text-text-primary hover:bg-white/20 transition-colors flex items-center gap-2"
         >
           <Plus size={18} /> Tend the garden
-        </button>
-        <button
-          onClick={() => {
-            const types: GardenDecoration["type"][] = ["flower", "butterfly", "tree-decoration"];
-            const type = types[Math.floor(Math.random() * types.length)];
-            const x = Math.floor(Math.random() * 70) + 15;
-            const y = Math.floor(Math.random() * 60) + 20;
-            addDecoration({ id: `dec-${Date.now()}`, type, x, y, unlockedAt: Date.now() });
-            collectReward("garden-reward");
-          }}
-          className="px-4 py-3 bg-rose-300 text-galaxy-950 rounded-xl font-semibold flex items-center gap-2"
-        >
-          <Plus size={18} /> Add a decoration
         </button>
       </div>
 
@@ -238,13 +251,6 @@ export default function GardenChapter({ onComplete }: GardenChapterProps) {
           </button>
         </div>
       </div>
-
-      <button
-        onClick={handleComplete}
-        className="px-6 py-3 bg-text-primary text-galaxy-950 rounded-xl font-semibold shadow-lg w-fit"
-      >
-        Mark chapter complete &rarr;
-      </button>
     </div>
   );
 }

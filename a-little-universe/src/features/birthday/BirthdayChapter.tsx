@@ -1,20 +1,8 @@
 import { motion } from "framer-motion";
-import { useProgressStore } from "../../store/progressStore";
 
-interface BirthdayChapterProps {
-  onComplete?: () => void;
-}
-
-export default function BirthdayChapter({ onComplete }: BirthdayChapterProps) {
-  const { completeChapter } = useProgressStore();
-
-  const handleComplete = () => {
-    completeChapter("birthday");
-    onComplete?.();
-  };
-
+export default function BirthdayChapter() {
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 py-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -55,15 +43,6 @@ export default function BirthdayChapter({ onComplete }: BirthdayChapterProps) {
           I could never choose just one favorite thing about my Yasmine, because to me, you're the most perfect girl. But if I had to choose, it would definitely be your kindness towards me. The way you put my feelings first, even when I keep telling you to do the opposite, means more than I can explain. ❤️
         </p>
       </motion.div>
-
-      <div className="pt-8">
-        <button
-          onClick={handleComplete}
-          className="px-6 py-3 bg-rose-300 text-galaxy-950 rounded-xl font-semibold shadow-lg flex items-center gap-2"
-        >
-          Mark chapter complete &rarr;
-        </button>
-      </div>
     </div>
   );
 }

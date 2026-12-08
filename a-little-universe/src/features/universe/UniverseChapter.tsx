@@ -4,9 +4,6 @@ import { useProgressStore } from "../../store/progressStore";
 import { STAR_MESSAGES } from "../../data/starMessages";
 import { Star, Heart } from "lucide-react";
 
-interface UniverseChapterProps {
-  onComplete?: () => void;
-}
 
 interface ConstellationLine {
   from: string;
@@ -37,19 +34,14 @@ const CONSTELLATIONS: ConstellationLine[] = [
   { from: "shy-first-meeting", to: "ridiculous-plan" },
 ];
 
-export default function UniverseChapter({ onComplete }: UniverseChapterProps) {
-  const { completeChapter, discoverStar, collectedRewards, collectReward } = useProgressStore();
+export default function UniverseChapter() {
+  const { discoverStar, collectedRewards, collectReward } = useProgressStore();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [openStarId, setOpenStarId] = useState<string | null>(null);
   const [isDiscovered, setIsDiscovered] = useState<Record<string, boolean>>({});
 
   const isStarDiscovered = (id: string) =>
     isDiscovered[id] ?? collectedRewards.includes("universe-star");
-
-  const handleComplete = () => {
-    completeChapter("universe");
-    onComplete?.();
-  };
 
   const handleStarClick = (id: string) => {
     setOpenStarId(id);
@@ -348,13 +340,6 @@ export default function UniverseChapter({ onComplete }: UniverseChapterProps) {
             </motion.div>
           </AnimatePresence>
         )}
-
-        <button
-          onClick={handleComplete}
-          className="mt-6 px-6 py-3 bg-text-primary text-galaxy-950 rounded-xl font-semibold shadow-lg w-fit z-30"
-        >
-          Mark chapter complete &rarr;
-        </button>
       </div>
     </div>
   );

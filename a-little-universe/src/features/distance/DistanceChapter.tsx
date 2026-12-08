@@ -1,17 +1,6 @@
 import { motion } from "framer-motion";
-import { useProgressStore } from "../../store/progressStore";
 
-interface DistanceChapterProps {
-  onComplete?: () => void;
-}
-
-export default function DistanceChapter({ onComplete }: DistanceChapterProps) {
-  const { completeChapter } = useProgressStore();
-
-  const handleComplete = () => {
-    completeChapter("distance");
-    onComplete?.();
-  };
+export default function DistanceChapter() {
 
   return (
     <div className="text-center space-y-8 py-4">
@@ -36,13 +25,6 @@ export default function DistanceChapter({ onComplete }: DistanceChapterProps) {
       <p className="text-lg text-text-muted italic max-w-xl mx-auto leading-relaxed">
         No date on the calendar yet, but one thing is certain: there will be another day when the distance disappears, and I get to see you again.
       </p>
-
-      <button
-        onClick={handleComplete}
-        className="px-6 py-3 bg-text-primary text-galaxy-950 rounded-xl font-semibold shadow-lg"
-      >
-        Mark chapter complete &rarr;
-      </button>
     </div>
   );
 }

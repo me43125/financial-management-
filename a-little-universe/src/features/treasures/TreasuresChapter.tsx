@@ -45,17 +45,9 @@ const DISCOVERIES = [
   },
 ];
 
-interface TreasuresChapterProps {
-  onComplete?: () => void;
-}
 
-export default function TreasuresChapter({ onComplete }: TreasuresChapterProps) {
-  const { completeChapter, addTreasureProgress, treasureHuntProgress, collectReward } = useProgressStore();
-
-  const handleComplete = () => {
-    completeChapter("treasures");
-    onComplete?.();
-  };
+export default function TreasuresChapter() {
+  const { addTreasureProgress, treasureHuntProgress, collectReward } = useProgressStore();
 
   return (
     <div className="space-y-6 py-4">
@@ -108,13 +100,6 @@ export default function TreasuresChapter({ onComplete }: TreasuresChapterProps) 
           Every discovery adds a little something to Our Love Tree and the garden. Keep exploring.
         </p>
       </div>
-
-      <button
-        onClick={handleComplete}
-        className="px-6 py-3 bg-text-primary text-galaxy-950 rounded-xl font-semibold shadow-lg w-fit"
-      >
-        Mark chapter complete &rarr;
-      </button>
     </div>
   );
 }

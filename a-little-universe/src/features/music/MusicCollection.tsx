@@ -1,18 +1,8 @@
 import { motion } from "framer-motion";
-import { useProgressStore } from "../../store/progressStore";
 import { ALL_TRACKS, SPECIAL_TRACK } from "../../data/tracks";
 
-interface MusicCollectionProps {
-  onComplete?: () => void;
-}
 
-export default function MusicCollection({ onComplete }: MusicCollectionProps) {
-  const { completeChapter } = useProgressStore();
-
-  const handleComplete = () => {
-    completeChapter("music");
-    onComplete?.();
-  };
+export default function MusicCollection() {
 
   return (
     <div className="space-y-6 py-4">
@@ -76,13 +66,6 @@ export default function MusicCollection({ onComplete }: MusicCollectionProps) {
           </a>
         </div>
       </motion.div>
-
-      <button
-        onClick={handleComplete}
-        className="px-6 py-3 bg-text-primary text-galaxy-950 rounded-xl font-semibold shadow-lg w-fit"
-      >
-        Mark chapter complete &rarr;
-      </button>
     </div>
   );
 }

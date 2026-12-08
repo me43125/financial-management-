@@ -21,12 +21,8 @@ interface PuzzlePiece {
   correctIndex: number;
 }
 
-interface PhotoPuzzlesProps {
-  onComplete?: () => void;
-}
-
-export default function PhotoPuzzles({ onComplete }: PhotoPuzzlesProps) {
-  const { completeChapter, collectReward, discoverStar } = useProgressStore();
+export default function PhotoPuzzles() {
+  const { collectReward, discoverStar } = useProgressStore();
   const [file, setFile] = useState<File | null>(null);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [difficulty, setDifficulty] = useState<Difficulty>("easy");
@@ -142,8 +138,6 @@ export default function PhotoPuzzles({ onComplete }: PhotoPuzzlesProps) {
 
   const handleSaveCaption = () => {
     setSaved(true);
-    completeChapter("photos");
-    onComplete?.();
   };
 
   const selectedPieceNumber = selectedGridIndex
@@ -368,8 +362,6 @@ export default function PhotoPuzzles({ onComplete }: PhotoPuzzlesProps) {
             <button
               onClick={() => {
                 setShowCaption(false);
-                completeChapter("photos");
-                onComplete?.();
               }}
               className="flex-1 py-2 bg-white/10 border border-white/10 rounded-lg text-text-primary font-semibold"
             >

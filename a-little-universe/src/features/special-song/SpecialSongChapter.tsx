@@ -1,18 +1,8 @@
 import { motion } from "framer-motion";
-import { useProgressStore } from "../../store/progressStore";
 import { SPECIAL_TRACK } from "../../data/tracks";
 
-interface SpecialSongChapterProps {
-  onComplete?: () => void;
-}
 
-export default function SpecialSongChapter({ onComplete }: SpecialSongChapterProps) {
-  const { completeChapter } = useProgressStore();
-
-  const handleComplete = () => {
-    completeChapter("song");
-    onComplete?.();
-  };
+export default function SpecialSongChapter() {
 
   return (
     <div className="space-y-8 py-4">
@@ -54,13 +44,6 @@ export default function SpecialSongChapter({ onComplete }: SpecialSongChapterPro
           This song is also the default track in your floating music player.
         </p>
       </div>
-
-      <button
-        onClick={handleComplete}
-        className="px-6 py-3 bg-text-primary text-galaxy-950 rounded-xl font-semibold shadow-lg w-fit"
-      >
-        Mark chapter complete &rarr;
-      </button>
     </div>
   );
 }

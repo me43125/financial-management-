@@ -2,15 +2,10 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Plus, Trash2 } from "lucide-react";
 import { useTimelineStore } from "../../store/timelineStore";
-import { useProgressStore } from "../../store/progressStore";
 import { SUPPLIED_TIMELINE, sortTimeline } from "../../data/timeline";
 
-interface StoryChapterProps {
-  onComplete?: () => void;
-}
 
-export default function StoryChapter({ onComplete }: StoryChapterProps) {
-  const { completeChapter } = useProgressStore();
+export default function StoryChapter() {
   const { userMemories, addMemory, deleteMemory } = useTimelineStore();
   const [newTitle, setNewTitle] = useState("");
   const [newDate, setNewDate] = useState("");
@@ -31,11 +26,6 @@ export default function StoryChapter({ onComplete }: StoryChapterProps) {
     setNewTitle("");
     setNewDate("");
     setNewBody("");
-  };
-
-  const handleComplete = () => {
-    completeChapter("story");
-    onComplete?.();
   };
 
   return (
@@ -113,13 +103,6 @@ export default function StoryChapter({ onComplete }: StoryChapterProps) {
           </button>
         </div>
       </div>
-
-      <button
-        onClick={handleComplete}
-        className="px-6 py-3 bg-text-primary text-galaxy-950 rounded-xl font-semibold shadow-lg w-fit"
-      >
-        Mark chapter complete &rarr;
-      </button>
     </div>
   );
 }

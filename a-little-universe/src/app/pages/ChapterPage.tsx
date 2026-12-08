@@ -1,5 +1,4 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { useProgressStore } from "../../store/progressStore";
 import BirthdayChapter from "../../features/birthday/BirthdayChapter";
 import StoryChapter from "../../features/story/StoryChapter";
 import PhotoPuzzles from "../../features/puzzles/PhotoPuzzles";
@@ -14,7 +13,6 @@ import TreasuresChapter from "../../features/treasures/TreasuresChapter";
 export default function ChapterPage() {
   const { chapterId } = useParams();
   const navigate = useNavigate();
-  const { completeChapter } = useProgressStore();
 
   const ChapterComponent = (() => {
     switch (chapterId) {
@@ -33,10 +31,6 @@ export default function ChapterPage() {
   })();
 
   const handleBack = () => navigate("/galaxy");
-  const handleComplete = () => {
-    if (chapterId) completeChapter(chapterId);
-    navigate("/galaxy");
-  };
 
   return (
     <div className="min-h-screen w-full bg-galaxy-950 text-text-primary overflow-y-auto">
@@ -54,7 +48,7 @@ export default function ChapterPage() {
           </button>
         </div>
         <div className="space-y-6">
-          <ChapterComponent onComplete={handleComplete} />
+          <ChapterComponent />
         </div>
       </div>
     </div>

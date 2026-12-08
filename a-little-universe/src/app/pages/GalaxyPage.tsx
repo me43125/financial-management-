@@ -232,7 +232,7 @@ export default function GalaxyPage({ showEnding }: { showEnding?: boolean } = {}
         </div>
 
         <div
-          className="relative w-full max-w-[820px] h-[820px] md:h-[980px]"
+          className="relative w-full max-w-[820px] h-[820px] md:h-[980px] mx-auto"
           style={{
             background: `radial-gradient(circle at 50% 38%, rgba(36,24,63,0.45) 0%, rgba(16,11,32,0) 68%)`,
           }}

@@ -58,7 +58,7 @@ export default function MusicPlayer() {
       setIsPlaying(false);
     });
     setIsPlaying(true);
-  }, [currentTrackId, volume]);
+  }, [currentTrackId]);
 
   // Update progress as audio plays
   useEffect(() => {
@@ -78,6 +78,13 @@ export default function MusicPlayer() {
       audio.removeEventListener("ended", handleEnded);
     };
   }, []);
+
+  // Apply volume changes to audio element
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.volume = volume;
+  }, [volume]);
 
   const handlePlayPause = () => {
     const audio = audioRef.current;
@@ -119,9 +126,9 @@ export default function MusicPlayer() {
 
   return (
     <div
-      className={`fixed bottom-4 right-4 z-50 ${
+      className={`fixed bottom-4 right-4 left-4 z-50 ${
         expanded
-          ? "w-[360px] h-[640px] bg-white/14 backdrop-blur-md border border-white/25 rounded-3xl p-5 shadow-2xl"
+          ? "w-full h-auto max-w-[380px] max-h-[600px] bg-white/14 backdrop-blur-md border border-white/25 rounded-3xl p-5 shadow-2xl mx-auto"
           : "w-14 h-14 bg-white/14 backdrop-blur-md border border-white/25 rounded-full p-2 flex items-center justify-center shadow-lg"
       } transition-all duration-300`}
     >

@@ -4,6 +4,10 @@
     { "src": "package.json", "use": "@vercel/static-build", "config": { "distDir": "dist" } }
   ],
   "routes": [
+    { "src": "/assets/.*", "dest": "/assets/$1" },
+    { "src": "/audio/.*", "dest": "/audio/$1" },
+    { "src": "/favicon.svg", "dest": "/favicon.svg" },
+    { "src": "/icons.svg", "dest": "/icons.svg" },
     { "src": "/.*", "dest": "/index.html" }
   ]
 }
